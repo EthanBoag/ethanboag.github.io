@@ -3,217 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tri-Sphere Training | Basketball Coaching</title>
+  <title>Online Basketball Coaching with Ethan Boag | Tri-Sphere Training</title>
 
   <!-- Social Sharing Meta Tags -->
   <meta property="og:title" content="Tri-Sphere Training" />
-  <meta property="og:description" content="Training built for the whole athlete — mental, physical, emotional." />
-  <meta property="og:image" content="https://ethanboag.github.io/static/images/social-image.png" />
-  <meta property="og:url" content="https://ethanboag.github.io/" />
+  <meta property="og:description" content="Train online with Ethan Boag. Three personal basketball workouts a week and direct video feedback." />
+  <meta property="og:image" content="https://trispheretraining.com/static/images/ethan-evergreen.png" />
+  <meta property="og:url" content="https://trispheretraining.com/" />
   <meta property="og:type" content="website" />
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tri-Sphere Training" />
-  <meta name="twitter:description" content="Training built for the whole athlete — mental, physical, emotional." />
-  <meta name="twitter:image" content="https://ethanboag.github.io/static/images/social-image.png" />
+  <meta name="twitter:description" content="Train online with Ethan Boag. Three personal basketball workouts a week and direct video feedback." />
+  <meta name="twitter:image" content="https://trispheretraining.com/static/images/ethan-evergreen.png" />
 
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="static/css/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/all.min.css">
+  <link rel="stylesheet" href="static/css/coaching.css">
 </head>
 <body>
-  <div class="preloader">
-    <div class="basketball">
-      <div class="lines"></div>
-    </div>
-  </div>
-  
+
   <header id="header">
     <nav class="navbar">
-        <div class="logo">
+        <a href="#home" class="logo">
         <img src="static/images/logo.jpeg" alt="Tri-Sphere Training Logo" class="logo-img">
         <span class="logo-text">TRI-SPHERE <span class="highlight">TRAINING</span></span>
-        </div>
-      <div class="nav-toggle" id="navToggle">
+        </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="navMenu">
         <span></span>
         <span></span>
         <span></span>
-      </div>
-      <ul class="nav-links">
-        <li><a href="#home" class="nav-link">Home</a></li>
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#coaching" class="nav-link">How it works</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#services" class="nav-link">Services</a></li>
         <li><a href="#gallery" class="nav-link">Gallery</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li><a href="#upcoming" class="nav-link cta-small">Register</a></li>
+        <li><a href="#start" class="nav-link cta-small">Online Coaching</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-          <h1 class="reveal-text">Basketball Training for <span class="highlight">Young Athletes</span></h1>
-          <p class="reveal-text delay-1">At Tri-Sphere Training, we develop the complete athlete—mentally, physically, and emotionally. Our programs are built to help you grow in all areas of the game and life.</p>
-        </div>
-        <div class="hero-image">
-            <img src="static/images/hero.png" alt="Basketball Training">
-            <div class="hero-accent"></div>
-            <div class="basketball-emoji" style="animation: none;">🏀</div>
-        </div>
-    </section>
-
-    <!-- Upcoming Camps Section -->
-    <section id="upcoming" class="upcoming-camps">
-      <div class="container">
-          <h2 class="section-title reveal-text">Upcoming <span class="highlight">Camps</span></h2>
-          <div class="camps-container">
-              <!-- Summer Skills Camp 2026 -->
-              <div class="camp-card reveal-item">
-                  <div class="camp-badge">SUMMER 2026: REGISTER NOW!</div>
-                  <h3 class="camp-title">🏀 Summer Skills Camp 2026</h3>
-                  <div class="camp-details">
-                      <div class="camp-detail">
-                          <i class="fas fa-calendar"></i>
-                          <span>June 29th - July 3rd, 2026</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-clock"></i>
-                          <span>Youth (9-12): 9am-12pm | Intermediate (12+): 12-3pm</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-map-marker-alt"></i>
-                          <span>Claremont High School</span>
-                      </div>
-                      <div class="camp-detail highlight">
-                          <i class="fas fa-tag"></i>
-                          <span>Early Bird: $230 (before May 1st) | Regular: $250</span>
-                      </div>
-                  </div>
-                  <div class="camp-actions">
-                      <a href="https://docs.google.com/document/d/1M_amVwcMZy1Tl4xCVm8wGhQ2dKj3KgQ2lqkDf5xskEw/edit?tab=t.0" class="camp-btn" target="_blank">
-                          <i class="fas fa-info-circle"></i> View Details
-                      </a>
-                      <a href="https://docs.google.com/forms/d/e/1FAIpQLScYnjMK3QqmWa86DhQ2Aau-FWPV-_A1eBf3RqkX6hCO1ribpA/viewform" class="camp-btn primary" target="_blank">
-                          <i class="fas fa-user-plus"></i> Reserve Your Spot
-                      </a>
-                  </div>
-                  <div class="camp-spots">
-                      <p><strong>Limited space!</strong> Only 20 spots per session. First come, first serve!</p>
-                  </div>
-                  <div class="camp-note">
-                      <div class="note-badge">Info</div>
-                      <p>Co-Ed sessions. Shirt included! Sign up for both camps and get $30 off! Registration closes June 1st.</p>
-                  </div>
-              </div>
-
-              <!-- Summer Splash Camp 2026 -->
-              <div class="camp-card reveal-item delay-1">
-                  <div class="camp-badge">SUMMER 2026: REGISTER NOW!</div>
-                  <h3 class="camp-title">🏀 Summer Splash Camp 2026</h3>
-                  <div class="camp-details">
-                      <div class="camp-detail">
-                          <i class="fas fa-calendar"></i>
-                          <span>August 4th - 7th, 2026</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-clock"></i>
-                          <span>Youth (9-12): 9am-12pm | Intermediate (12+): 12-3pm</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-map-marker-alt"></i>
-                          <span>Claremont High School</span>
-                      </div>
-                      <div class="camp-detail highlight">
-                          <i class="fas fa-tag"></i>
-                          <span>Early Bird: $190 (before May 1st) | Regular: $210</span>
-                      </div>
-                  </div>
-                  <div class="camp-actions">
-                      <a href="https://docs.google.com/document/d/1b5JxSnpT2HkgVVpOQVRaBqQMAx1WKDxnnKqclbVKgwk/edit?tab=t.0" class="camp-btn" target="_blank">
-                          <i class="fas fa-info-circle"></i> View Details
-                      </a>
-                      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkAeWmtXFwvZpOJm4BAf50dpTPWNGQP1zDwYhXBEyMetu5Ig/viewform" class="camp-btn primary" target="_blank">
-                          <i class="fas fa-user-plus"></i> Reserve Your Spot
-                      </a>
-                  </div>
-                  <div class="camp-spots">
-                      <p><strong>Limited space!</strong> Only 20 spots per session. First come, first serve!</p>
-                  </div>
-                  <div class="camp-note">
-                      <div class="note-badge">Info</div>
-                      <p>Co-Ed sessions. Shirt included! Sign up for both camps and get $30 off! Registration closes June 1st.</p>
-                  </div>
-              </div>
+    <section id="home" class="coaching-hero">
+      <div class="container intro">
+        <div class="pitch">
+          <p class="eyebrow">1-on-1 online basketball coaching</p>
+          <h1>Train with<br><span class="highlight">Coach Ethan.</span></h1>
+          <p class="lead">I play pro basketball for CP Esgueira in Portugal. Each week, I&rsquo;ll build three workouts around your game, watch your clips, and show you what to work on next.</p>
+          <div class="terms">
+            <strong>$100<span>/month</span></strong>
+            <span>Cancel anytime</span>
+            <span>Limited to 5 players</span>
           </div>
-
-          <!-- Past Camps Section -->
-          <h3 style="text-align: center; color: #888; font-size: 1.3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ddd;">Past Camps</h3>
-
-          <div class="camps-container">
-              <!-- Spring Break Skills Camp 2026 - PAST -->
-              <div class="camp-card" style="opacity: 0.5; filter: grayscale(60%); background: #e9e9e9;">
-                  <div class="camp-badge" style="background: #888;">COMPLETED</div>
-                  <h3 class="camp-title" style="color: #777;">🏀 Spring Break Skills Camp</h3>
-                  <div class="camp-details">
-                      <div class="camp-detail">
-                          <i class="fas fa-calendar"></i>
-                          <span>March 25th - 27th, 2026</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-clock"></i>
-                          <span>Youth (9-12): 9am-12pm | Intermediate (12+): 12pm-3pm</span>
-                      </div>
-                      <div class="camp-detail">
-                          <i class="fas fa-map-marker-alt"></i>
-                          <span>Claremont High School</span>
-                      </div>
-                  </div>
-                  <div class="camp-actions">
-                      <span class="camp-btn" style="pointer-events: none; opacity: 0.5;"><i class="fas fa-info-circle"></i> View Details</span>
-                      <span class="camp-btn primary" style="pointer-events: none; background: #888;"><i class="fas fa-user-plus"></i> Registration Closed</span>
-                  </div>
-              </div>
+          <div class="hero-actions">
+            <a class="signup" href="https://docs.google.com/forms/d/e/1FAIpQLSfAsiwDFvA9Fc6X-_p4Svwabqiv0GvO25nJDIgWcZTM9xEmaQ/viewform" target="_blank" rel="noopener">Sign up for coaching <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#coaching" class="learn">How it works <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
           </div>
+        </div>
+        <figure class="coach-photo">
+          <img id="cover" src="static/images/ethan-evergreen.png" width="1176" height="820" alt="Ethan Boag in his green Esgueira jersey, smiling with a basketball on his shoulder">
+        </figure>
       </div>
     </section>
 
-    <!-- Philosophy Section -->
-    <section id="philosophy" class="philosophy">
+    <section id="coaching" class="program">
       <div class="container">
-        <h2 class="section-title reveal-text">Our <span class="highlight">Philosophy</span></h2>
-        <div class="spheres">
-          <div class="sphere-card reveal-item">
-            <div class="sphere-icon">
-              <i class="fas fa-brain"></i>
-            </div>
-            <h3>Mental</h3>
-            <p>Building basketball IQ, focus, resilience, and strategic thinking on and off the court.</p>
-          </div>
-          <div class="sphere-card reveal-item delay-1">
-            <div class="sphere-icon">
-              <i class="fas fa-dumbbell"></i>
-            </div>
-            <h3>Physical</h3>
-            <p>Developing skills, strength, agility, and the technical foundation needed to excel.</p>
-          </div>
-          <div class="sphere-card reveal-item delay-2">
-            <div class="sphere-icon">
-              <i class="fas fa-heart"></i>
-            </div>
-            <h3>Emotional</h3>
-            <p>Cultivating passion, teamwork, leadership, and character for lasting success.</p>
-          </div>
+        <h2 class="section-title">Your Week With <span class="highlight">Coach Ethan</span></h2>
+        <p class="subhead">For players at any level who want a plan between practices.</p>
+        <ul class="benefits">
+          <li>
+            <i class="fas fa-basketball" aria-hidden="true"></i>
+            <h3>Three workouts a week</h3>
+            <p>Each session takes 45 to 60 minutes. I&rsquo;ll pick drills for the skills you want to bring into games.</p>
+          </li>
+          <li>
+            <i class="fas fa-video" aria-hidden="true"></i>
+            <h3>Weekly video feedback</h3>
+            <p>Send me a clip of your shot, handle, or finish. I&rsquo;ll point out what&rsquo;s working and what to try next.</p>
+          </li>
+          <li>
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <h3>Direct access to me</h3>
+            <p>Send your clips and questions straight to me on WhatsApp, whether it&rsquo;s about footwork or pregame nerves.</p>
+          </li>
+          <li>
+            <i class="fas fa-dumbbell" aria-hidden="true"></i>
+            <h3>Strength &amp; conditioning</h3>
+            <p>Add an optional bodyweight session using exercises I do during the season in Portugal.</p>
+          </li>
+          <li>
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <h3>Monthly progress review</h3>
+            <p>Once a month, we&rsquo;ll look back at your progress together and adjust your plan for the next month.</p>
+          </li>
+          <li>
+            <i class="fas fa-film" aria-hidden="true"></i>
+            <h3>Lessons from the pros</h3>
+            <p>I&rsquo;ll share a short video each week about what I&rsquo;m learning as a pro, plus optional film study and challenges.</p>
+          </li>
+        </ul>
+        <blockquote>&ldquo;You don&rsquo;t need to be the best player on your team; you need to want to get better.&rdquo;<cite>Coach Ethan</cite></blockquote>
+      </div>
+    </section>
+
+    <section id="start" class="enrol">
+      <div class="container">
+        <h2 class="section-title">Getting <span class="highlight">Started</span></h2>
+        <ol class="steps">
+          <li><h3>Tell me about your game</h3><p>Fill out the form with a parent or guardian. Tell me what you do well and where you want help.</p></li>
+          <li><h3>Do a short skill check</h3><p>I&rsquo;ll use what I see to put together your first week of training.</p></li>
+          <li><h3>Start your first week</h3><p>Get your private page with your workouts, goals, feedback, and progress. I&rsquo;ll update it every week.</p></li>
+        </ol>
+        <div class="offer">
+          <div><h3>$100 per month</h3><p>Monthly e-transfer. No long-term contract. Cancel anytime.</p></div>
+          <a class="signup" href="https://docs.google.com/forms/d/e/1FAIpQLSfAsiwDFvA9Fc6X-_p4Svwabqiv0GvO25nJDIgWcZTM9xEmaQ/viewform" target="_blank" rel="noopener">Sign up for coaching <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="philosophy-text reveal-text delay-3">
-          <p>Tri-Sphere Training is based on the belief that complete athletes are developed through the integration of three key spheres: mental, physical, and emotional. These overlapping areas represent our commitment to fostering balance and strength across every aspect of the game.</p>
-          <p>We teach athletes to push their limits physically, build mental resilience, and stay emotionally grounded—forming a well-rounded, confident player ready for any challenge.</p>
-        </div>
+        <p class="referral">Refer a teammate who joins and you each get $25 off once they make their first payment.</p>
       </div>
     </section>
 
@@ -222,86 +131,66 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-image reveal-item">
-            <img src="static/images/ethan-shot.png" alt="Ethan Boag">
+            <img loading="lazy" src="static/images/ethan-shot.png" alt="Ethan Boag shooting for the University of Victoria Vikes">
             <div class="about-shape"></div>
           </div>
           <div class="about-content">
             <h2 class="section-title reveal-text">About <span class="highlight">Coach Ethan</span></h2>
             <div class="about-text reveal-text delay-1">
-              <p>I'm Ethan Boag, a student-athlete at the University of Victoria. I'm passionate about basketball and giving back to the game and my community.</p>
-              
+              <p>I&rsquo;m Ethan Boag. In my third season with the University of Victoria Vikes, I averaged 12 minutes a game. Two years later, I was our go-to scorer and Canada West Player of the Year.</p>
+              <p>I play professionally in Portugal now, and I miss coaching back home in Victoria. As a young player, I wanted someone to watch me play and tell me what to work on between practices. I coach just five players at a time so I can do that for each of you.</p>
+
               <div class="achievements-tabs">
-                <div class="tab-buttons">
-                  <button class="tab-btn active" data-tab="university">University</button>
-                  <button class="tab-btn" data-tab="pre-university">Pre-University</button>
-                  <button class="tab-btn" data-tab="coaching">Coaching</button>
+                <div class="tab-buttons" role="tablist" aria-label="Ethan&rsquo;s basketball experience">
+                  <button class="tab-btn active" role="tab" id="tab-professional" data-tab="professional" aria-controls="professional" aria-selected="true">Professional</button>
+                  <button class="tab-btn" role="tab" id="tab-coaching" data-tab="coach-experience" aria-controls="coach-experience" aria-selected="false" tabindex="-1">Coaching</button>
+                  <button class="tab-btn" role="tab" id="tab-university" data-tab="university" aria-controls="university" aria-selected="false" tabindex="-1">University</button>
+                  <button class="tab-btn" role="tab" id="tab-early" data-tab="pre-university" aria-controls="pre-university" aria-selected="false" tabindex="-1">Early Years</button>
                 </div>
-                
-                <div class="tab-content active" id="university">
-                  <h3>University Highlights</h3>
+
+                <div class="tab-content active" id="professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="0">
+                  <h3>CP Esgueira &middot; Portugal</h3>
                   <ul>
-                    <li>U-Sports National Champion 2025</li>
-                    <li>Canada West All-Star 2025</li>
-                    <li>3-Time Canada West Champion 2022, 2023, 2024</li>
-                    <li>Captain of the Vikes Men's Basketball program</li>
-                    <li>3-time Academic All-Canadian for excellence in studies and sports</li>
-                    <li>Canada West All Rookie Team 2022</li>
+                    <li>6&prime;9&Prime; forward, No. 7 in Liga Betclic, Portugal&rsquo;s top division</li>
+                    <li>Signed with Esgueira in September 2026 to start my pro career</li>
+                    <li>18 points, 6 rebounds and 2 assists vs. SC Braga (Dec. 12, 2026)</li>
                   </ul>
                 </div>
-                
-                <div class="tab-content" id="pre-university">
-                  <h3>Pre-University Experience</h3>
-                  <ul>
-                    <li>Provincial first-team all-star in high school volleyball and basketball</li>
-                    <li>Provincial Team Member with the U-17 Team BC Program</li>
-                    <li>Member of the U-19 Canadian Men's National Basketball Program</li>
-                    <li>Multi-sport athlete: volleyball, soccer, basketball, baseball</li>
-                  </ul>
-                </div>
-                
-                <div class="tab-content" id="coaching">
+
+                <div class="tab-content" id="coach-experience" role="tabpanel" aria-labelledby="tab-coaching" tabindex="0">
                   <h3>Coaching Experience</h3>
                   <ul>
-                    <li>Leading Vikes basketball camps</li>
-                    <li>Personal training</li>
-                    <li>Working with youth in the local community</li>
+                    <li>Head coach at Tri-Sphere Training basketball camps</li>
+                    <li>Led basketball camps with the UVic Vikes</li>
+                    <li>Coached young players in Greater Victoria, one-on-one and in small groups</li>
+                    <li>Online coaching with individual workouts and weekly video feedback</li>
                   </ul>
-                  <p>I aim to help young athletes reach their potential both on and off the court.</p>
+                </div>
+
+                <div class="tab-content" id="university" role="tabpanel" aria-labelledby="tab-university" tabindex="0">
+                  <h3>University Highlights</h3>
+                  <ul>
+                    <li>Canada West Player of the Year and U SPORTS First Team All-Canadian (2026)</li>
+                    <li>U SPORTS national champion (2025) and bronze medallist (2026)</li>
+                    <li>Four-time Canada West champion (2022, 2023, 2024, 2026)</li>
+                    <li>Represented Canada at the 2025 FISU America 3x3 Basketball Championship in Brazil</li>
+                    <li>Captain of the UVic Vikes men&rsquo;s basketball team</li>
+                    <li>Three-time Academic All-Canadian</li>
+                    <li>Canada West All-Star (2025, 2026) and All-Rookie Team selection (2022)</li>
+                  </ul>
+                </div>
+
+                <div class="tab-content" id="pre-university" role="tabpanel" aria-labelledby="tab-early" tabindex="0">
+                  <h3>Early Years</h3>
+                  <ul>
+                    <li>Provincial first-team all-star in high school volleyball and basketball</li>
+                    <li>Member of Team BC&rsquo;s U17 basketball program</li>
+                    <li>Member of Canada&rsquo;s U19 men&rsquo;s national basketball program</li>
+                    <li>Played volleyball, soccer, basketball and baseball</li>
+                  </ul>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="services">
-      <div class="container">
-        <h2 class="section-title reveal-text">Tri-Sphere <span class="highlight">Services</span></h2>
-        <div class="services-grid">
-          <div class="service-card reveal-item">
-            <div class="service-icon">
-              <i class="fas fa-user-friends"></i>
-            </div>
-            <h3>1-on-1 Training</h3>
-            <p>Personalized coaching to focus on individual skills, techniques, and player development.</p>
-          </div>
-          
-          <div class="service-card reveal-item delay-1">
-            <div class="service-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3>Group Sessions</h3>
-            <p>Small group training for skill development with competitive elements and team dynamics.</p>
-          </div>
-          
-          <div class="service-card reveal-item">
-            <div class="service-icon">
-              <i class="fas fa-basketball-ball"></i>
-            </div>
-            <h3>Camps & Clinics</h3>
-            <p>Intensive training events focused on developing specific skills and basketball fundamentals.</p>
           </div>
         </div>
       </div>
@@ -374,17 +263,95 @@
             </div>
             </div><!-- This closing div was missing -->
             <div class="testimonial-controls">
-            <button class="control-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="control-btn prev-btn" aria-label="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
             <div class="testimonial-indicators">
                 <span class="indicator active"></span>
                 <span class="indicator"></span>
                 <span class="indicator"></span>
                 <span class="indicator"></span><!-- Added fourth indicator -->
             </div>
-            <button class="control-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            <button class="control-btn next-btn" aria-label="Next testimonial"><i class="fas fa-chevron-right"></i></button>
             </div>
         </div>
         </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy">
+      <div class="container">
+        <h2 class="section-title reveal-text">Our <span class="highlight">Philosophy</span></h2>
+        <div class="spheres">
+          <div class="sphere-card reveal-item">
+            <div class="sphere-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3>Mental</h3>
+            <p>Building basketball IQ, focus, resilience, and strategic thinking on and off the court.</p>
+          </div>
+          <div class="sphere-card reveal-item delay-1">
+            <div class="sphere-icon">
+              <i class="fas fa-dumbbell"></i>
+            </div>
+            <h3>Physical</h3>
+            <p>Developing skills, strength, agility, and the technical foundation needed to excel.</p>
+          </div>
+          <div class="sphere-card reveal-item delay-2">
+            <div class="sphere-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Emotional</h3>
+            <p>Cultivating passion, teamwork, leadership, and character for lasting success.</p>
+          </div>
+        </div>
+        <div class="philosophy-text reveal-text delay-3">
+          <p>Tri-Sphere Training is based on the belief that complete athletes are developed through the integration of three key spheres: mental, physical, and emotional. These overlapping areas represent our commitment to fostering balance and strength across every aspect of the game.</p>
+          <p>We teach athletes to push their limits physically, build mental resilience, and stay emotionally grounded—forming a well-rounded, confident player ready for any challenge.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title reveal-text">Tri-Sphere <span class="highlight">Services</span></h2>
+        <div class="services-grid">
+          <div class="service-card reveal-item">
+            <div class="service-icon">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <h3>1-on-1 Online Coaching</h3>
+            <p>Personal workouts and weekly feedback on your game footage.</p>
+            <a class="learn" href="#coaching">Explore coaching <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="service-card reveal-item delay-1">
+            <div class="service-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Group Sessions</h3>
+            <p>Small group training for skill development with competitive elements and team dynamics.</p>
+          </div>
+
+          <div class="service-card reveal-item">
+            <div class="service-icon">
+              <i class="fas fa-basketball-ball"></i>
+            </div>
+            <h3>Camps & Clinics</h3>
+            <p>Intensive training events focused on developing specific skills and basketball fundamentals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="past-camps" class="archive">
+      <div class="container">
+        <h2 class="section-title">Past <span class="highlight">Camps</span></h2>
+        <ul class="past-list">
+          <li><span>August 4&ndash;7, 2026</span><h3>Summer Splash Camp</h3><p>Claremont High School</p></li>
+          <li><span>June 29 &ndash; July 3, 2026</span><h3>Summer Skills Camp</h3><p>Claremont High School</p></li>
+          <li><span>March 25&ndash;27, 2026</span><h3>Spring Break Skills Camp</h3><p>Claremont High School</p></li>
+        </ul>
+      </div>
     </section>
 
     <!-- Gallery Section -->
@@ -393,22 +360,22 @@
         <h2 class="section-title reveal-text">Training <span class="highlight">Gallery</span></h2>
         <div class="gallery-grid">
           <div class="gallery-item reveal-item">
-            <img src="static/images/gallery1.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery1.png" alt="Basketball Training">
           </div>
           <div class="gallery-item reveal-item delay-1">
-            <img src="static/images/gallery2.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery2.png" alt="Basketball Training">
           </div>
           <div class="gallery-item reveal-item delay-2">
-            <img src="static/images/gallery3.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery3.png" alt="Basketball Training">
           </div>
           <div class="gallery-item reveal-item">
-            <img src="static/images/gallery4.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery4.png" alt="Basketball Training">
           </div>
           <div class="gallery-item reveal-item delay-1">
-            <img src="static/images/gallery5.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery5.png" alt="Basketball Training">
           </div>
           <div class="gallery-item reveal-item delay-2">
-            <img src="static/images/gallery6.png" alt="Basketball Training">
+            <img loading="lazy" width="500" height="375" src="static/images/gallery6.png" alt="Basketball Training">
           </div>
         </div>
       </div>
@@ -459,7 +426,7 @@
         </div>
         <div class="contact-message reveal-item delay-1">
             <form id="contact-form" class="contact-form">
-              <h3 class="form-title">Send Us a Message</h3>
+              <h3 class="form-title">Email Coach Ethan</h3>
               <div class="form-group">
                 <label for="contact-name">Name</label>
                 <input type="text" id="contact-name" name="from_name" placeholder="Your Name" required>
@@ -476,7 +443,7 @@
                 <label for="contact-message">Message</label>
                 <textarea id="contact-message" name="message" placeholder="Your Message" required></textarea>
               </div>
-              <div id="form-status" class="form-status"></div>
+              <div id="form-status" class="form-status" role="status"></div>
               <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
             </form>
         </div>
@@ -502,7 +469,7 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="#upcoming">Register</a></li>
+            <li><a href="#coaching">Online Coaching</a></li>
           </ul>
         </div>
         <div class="footer-contact">
@@ -510,17 +477,17 @@
           <p><i class="fas fa-envelope"></i> <a href="mailto:edboag@gmail.com">edboag@gmail.com</a></p>
           <p><i class="fas fa-phone"></i> <a href="tel:2508964875">250-896-4875</a></p>
           <div class="social-links">
-            <a href="https://www.instagram.com/trispheretraining/" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/profile.php?id=61552323635901" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/trispheretraining/" target="_blank" aria-label="Instagram" rel="noopener"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61552323635901" target="_blank" aria-label="Facebook" rel="noopener"><i class="fab fa-facebook"></i></a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2023 Tri-Sphere Training. All rights reserved.</p>
+        <p>&copy; 2026 Tri-Sphere Training. All rights reserved.</p>
       </div>
     </div>
     <div class="back-to-top">
-      <a href="#home"><i class="fas fa-arrow-up"></i></a>
+      <a href="#home" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
     </div>
   </footer>
 

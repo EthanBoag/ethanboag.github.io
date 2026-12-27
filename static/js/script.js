@@ -1,7 +1,6 @@
 // Wait for DOM to load - MAIN LISTENER
 document.addEventListener('DOMContentLoaded', function() {
     // Variables
-    const preloader = document.querySelector('.preloader');
     const header = document.getElementById('header');
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.querySelector('.nav-links');
@@ -14,21 +13,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const prevBtn = document.querySelector('.prev-btn');
     const nextBtn = document.querySelector('.next-btn');
     const indicators = document.querySelectorAll('.indicator');
-    const forms = document.querySelectorAll('form:not(#contact-form)'); // Exclude contact form
-    
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let currentSlide = 0;
     const slideWidth = 100; // percentage
-    
-    // Remove preloader after content loads
-    window.addEventListener('load', function() {
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-        setTimeout(() => {
-          preloader.style.display = 'none';
-        }, 500);
-      }, 1000);
-    });
-    
+
     // Navbar scroll effect
     window.addEventListener('scroll', function() {
       if (window.scrollY > 50) {
@@ -36,74 +24,90 @@ document.addEventListener('DOMContentLoaded', function() {
       } else {
         header.classList.remove('scrolled');
       }
-      
+
       // Reveal elements on scroll
       revealOnScroll();
-      
+
       // Highlight active nav item based on scroll position
       highlightNavOnScroll();
     });
-    
+
     // Mobile navigation toggle
     navToggle.addEventListener('click', function() {
       navToggle.classList.toggle('active');
-      navLinks.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', navLinks.classList.toggle('active'));
     });
-    
+
     // Close mobile nav when a link is clicked
-    navItems.forEach(item => {
+    document.querySelectorAll('header a').forEach(item => {
       item.addEventListener('click', function() {
         navToggle.classList.remove('active');
         navLinks.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
       });
     });
-    
+
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
-        
+
         const targetId = this.getAttribute('href');
         const targetElement = document.querySelector(targetId);
-        
+
         if (targetElement) {
           const headerHeight = header.offsetHeight;
           const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
-          
+
           window.scrollTo({
             top: targetPosition,
-            behavior: 'smooth'
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
           });
         }
       });
     });
-    
+
     // Tabs functionality
-    tabButtons.forEach(button => {
-      button.addEventListener('click', function() {
-        const tabId = this.getAttribute('data-tab');
-        
-        // Remove active class from all buttons and contents
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        tabContents.forEach(content => content.classList.remove('active'));
-        
-        // Add active class to clicked button and corresponding content
-        this.classList.add('active');
-        document.getElementById(tabId).classList.add('active');
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach(btn => {
+          const active = btn === button;
+          btn.classList.toggle('active', active);
+          if (btn.matches('[role="tab"]')) {
+            btn.setAttribute('aria-selected', active);
+            btn.tabIndex = active ? 0 : -1;
+          }
+        });
+        tabContents.forEach(panel => panel.classList.toggle('active', panel.id === button.dataset.tab));
+      });
+
+      if (!button.matches('[role="tab"]')) return;
+      button.addEventListener('keydown', event => {
+        const count = tabButtons.length;
+        const target = {
+          ArrowLeft: (index + count - 1) % count,
+          ArrowRight: (index + 1) % count,
+          Home: 0,
+          End: count - 1
+        }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        tabButtons[target].focus();
+        tabButtons[target].click();
       });
     });
-    
+
     // Testimonial slider functionality
     let testimonialTimer; // Variable to hold the timer
 
     function updateSlider() {
       testimonialTrack.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
-      
+
       // Update indicators
       indicators.forEach((indicator, index) => {
           indicator.classList.toggle('active', index === currentSlide);
       });
-      
+
       // Reset the auto-advance timer
       clearInterval(testimonialTimer);
       startAutoAdvance();
@@ -111,10 +115,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Function to start auto-advance
     function startAutoAdvance() {
+      if (reducedMotion.matches) return;
       testimonialTimer = setInterval(() => {
           currentSlide = (currentSlide + 1) % testimonialSlides.length;
           testimonialTrack.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
-          
+
           // Update indicators
           indicators.forEach((indicator, index) => {
             indicator.classList.toggle('active', index === currentSlide);
@@ -144,38 +149,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Start the auto-advance when the page loads
     startAutoAdvance();
-    
+
     // Reveal animations on scroll
     function revealOnScroll() {
       const windowHeight = window.innerHeight;
       const revealPoint = 150;
-      
+
       revealElements.forEach(element => {
         const elementTop = element.getBoundingClientRect().top;
-        
+
         if (elementTop < windowHeight - revealPoint) {
           element.classList.add('revealed');
         }
       });
     }
-    
+
     // Call once on page load to reveal elements above the fold
     setTimeout(revealOnScroll, 500);
-    
+
     // Highlight active nav item based on scroll position
     function highlightNavOnScroll() {
       const sections = document.querySelectorAll('section');
       let currentSection = '';
-      
+
       sections.forEach(section => {
         const sectionTop = section.offsetTop - header.offsetHeight - 100;
         const sectionHeight = section.offsetHeight;
-        
+
         if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
           currentSection = section.getAttribute('id');
         }
       });
-      
+
       navItems.forEach(item => {
         item.classList.remove('active');
         if (item.getAttribute('href') === `#${currentSection}`) {
@@ -183,52 +188,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
     }
-    
-    // Form submission for non-contact forms (registration form)
-    forms.forEach(form => {
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formType = form.closest('section').id;
-        let message = '';
-        
-        if (formType === 'register') {
-          // Replace alert with inline feedback for registration form
-          const statusDiv = document.createElement('div');
-          statusDiv.className = 'form-status success';
-          statusDiv.textContent = 'Registration submitted successfully! We\'ll contact you shortly.';
-          form.appendChild(statusDiv);
-          
-          // Remove status message after 5 seconds
-          setTimeout(() => {
-            statusDiv.remove();
-          }, 5000);
-        }
-        
-        form.reset();
-      });
-    });
-    
-    // Initialize the basketball lines animation
-    const basketball = document.querySelector('.basketball');
-    if (basketball) {
-      // Random rotation for the basketball lines
-      setInterval(() => {
-        const randomRotation = Math.floor(Math.random() * 360);
-        basketball.querySelector('.lines').style.transform = `rotate(${randomRotation}deg)`;
-      }, 2000);
-    }
-    
-    // Find the basketball emoji and trigger animation
-    setTimeout(function() {
-      const basketballEmoji = document.querySelector('.basketball-emoji');
-      if (basketballEmoji) {
-        basketballEmoji.removeAttribute('style');
-        basketballEmoji.classList.add('animate');
-        console.log('Basketball animation triggered');
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+        navToggle.click();
+        navToggle.focus();
       }
-    }, 2000);
-    
+    });
+
     // EmailJS Integration - INSIDE THE MAIN LISTENER
     // Initialize EmailJS
     if (typeof(emailjs) !== 'undefined') {
