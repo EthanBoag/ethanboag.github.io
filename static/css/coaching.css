@@ -6,7 +6,52 @@
 }
 
 :root { --ink: #222523; --copy: #515653; --green: #10533f; }
-section { scroll-margin-top: 75px; }
+header { position: sticky; }
+section { scroll-margin-top: 132px; }
+.camp-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  min-height: 56px;
+  margin: 0;
+  padding: .6rem 1rem;
+  background: #093e30;
+  color: white;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.camp-teaser::before, .camp-teaser::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: min(20%, 345px);
+  height: 100%;
+  background: url(../images/camp-court.svg) left center / auto 180px no-repeat;
+  pointer-events: none;
+}
+.camp-teaser::after { left: auto; right: 0; transform: scaleX(-1); }
+.camp-teaser time {
+  background: #ff913f;
+  color: #141e18;
+  font-weight: 850;
+  font-size: .9rem;
+  text-transform: uppercase;
+  padding: .32rem .95rem;
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+.camp-teaser strong { font-size: 1.2rem; font-weight: 850; font-style: italic; text-transform: uppercase; }
+.camp-teaser span { border-left: 1px solid #ffffff70; padding-left: 1.15rem; font-size: .95rem; }
+@media (max-width: 1190px) {
+  .camp-teaser::before, .camp-teaser::after { left: -95px; width: 240px; }
+  .camp-teaser::after { left: auto; right: -95px; }
+}
+@media (max-width: 1000px) {
+  .camp-teaser::before, .camp-teaser::after { display: none; }
+}
 .logo, .cta-small, .submit-btn { letter-spacing: 0; }
 .navbar { max-width: 1250px; min-height: 76px; gap: 1rem; }
 .nav-toggle { border: 0; background: transparent; padding: 9px; }
@@ -17,7 +62,7 @@ section { scroll-margin-top: 75px; }
 .cta-small::after { display: none; }
 .cta-small:hover, .signup:hover { background: var(--ink); color: white; }
 :focus-visible { outline: 3px solid #3488d8; outline-offset: 4px; }
-.coaching-hero { padding: 126px 2rem 64px; color: var(--ink); }
+.coaching-hero { padding: 50px 2rem 64px; color: var(--ink); }
 .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 4%; }
 .eyebrow { display: flex; align-items: center; gap: .72rem; font-size: .9rem; font-weight: 800; text-transform: uppercase; color: var(--green); margin: 0 0 1.2rem; }
 .eyebrow::before { content: ''; width: 36px; height: 3px; background: var(--primary); }
@@ -100,7 +145,7 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   .logo-text { font-size: 1rem; }
   .nav-link { font-size: .84rem; }
   .nav-links { gap: .9rem; }
-  .coaching-hero { padding: 112px 1rem 52px; }
+  .coaching-hero { padding: 36px 1rem 52px; }
   .pitch h1 { font-size: 3.25rem; }
   .hero-actions { gap: 1.1rem; }
   .signup { font-size: .94rem; padding: .9rem 1.2rem; gap: .85rem; }
@@ -129,12 +174,17 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   .contact-method { padding: 1rem; gap: .8rem; }
 }
 @media (max-width: 768px) {
+  section { scroll-margin-top: 128px; }
+  .camp-teaser { flex-wrap: wrap; min-height: 64px; padding: .55rem .5rem; gap: .2rem .7rem; }
+  .camp-teaser strong { order: -1; flex-basis: 100%; font-size: 1rem; }
+  .camp-teaser time { padding: 0; background: none; clip-path: none; color: #ff9f55; font-size: .875rem; }
+  .camp-teaser span { padding-left: .7rem; font-size: .875rem; }
   .navbar { min-height: 64px; padding: .65rem 1rem; gap: .45rem; }
   .logo-img { height: 34px; }
-  .nav-links { top: 64px; height: auto; max-height: calc(100dvh - 64px); overflow: auto; visibility: hidden; gap: 1.25rem; }
+  .nav-links { position: absolute; top: 100%; height: auto; max-height: calc(100dvh - 100%); overflow: auto; visibility: hidden; gap: 1.25rem; }
   .nav-links.active { visibility: visible; box-shadow: var(--shadow); }
   .nav-link { font-size: 1rem; }
-  .coaching-hero { padding: 100px 0 3rem; }
+  .coaching-hero { padding: 36px 0 3rem; }
   .intro { grid-template-columns: 1fr; gap: 2.1rem; text-align: center; }
   .pitch { max-width: 520px; margin: auto; }
   .eyebrow, .terms, .hero-actions { justify-content: center; }
@@ -192,6 +242,7 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   .hero-actions .learn { font-size: .81rem; }
 }
 @media (max-width: 374px) {
+  .camp-teaser strong { font-size: .875rem; }
   .pitch h1 { font-size: 2.05rem; }
   .terms strong { flex-basis: 100%; }
   .terms > span:first-of-type { border-left: 0; margin-left: 0; padding-left: 0; }
