@@ -47,26 +47,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-
-        if (targetElement) {
-          const headerHeight = header.offsetHeight;
-          const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: reducedMotion.matches ? 'instant' : 'smooth'
-          });
-        }
-      });
-    });
-
     // Tabs functionality
     tabButtons.forEach((button, index) => {
       button.addEventListener('click', () => {

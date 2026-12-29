@@ -94,12 +94,13 @@ section { scroll-margin-top: 132px; }
 blockquote { max-width: 745px; margin: 3rem auto 0; font-size: 1.5rem; line-height: 1.4; font-weight: 600; color: var(--green); text-wrap: balance; }
 cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem; color: var(--ink); }
 .enrol { background: var(--ink); color: white; }
-.enrol .section-title { color: white; }
+.enrol .section-title { color: white; text-wrap: balance; }
 .steps { counter-reset: step; list-style: none; gap: 3rem; margin-top: 1rem; }
 .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; color: var(--primary-light); font-size: 1.7rem; font-weight: 800; margin-bottom: .5rem; }
 .steps p, .offer p, .referral { color: #e2e5e3; }
 .offer { margin-top: 2.4rem; border-top: 1px solid #505652; padding: 2rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; text-align: left; }
 .offer h3 { margin-bottom: .4rem; font-size: 1.6rem; }
+.offer .signup { flex-shrink: 0; max-width: 100%; text-align: center; }
 .offer .signup:hover { background: white; color: var(--ink); }
 .referral { font-size: .88rem; text-align: left; margin-bottom: 0; }
 .about, .gallery { background: white; }
@@ -107,6 +108,8 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
 .about-content .section-title::after { left: 0; transform: none; }
 .about, .testimonials, .services, .philosophy, .gallery, .contact { padding-block: 4.5rem; }
 .services-grid, .gallery-grid { margin-top: .75rem; }
+.service-card { display: flex; flex-direction: column; align-items: center; }
+.service-card .learn { margin-top: auto; }
 .contact-info, .contact-message, .about-content, .about-image, .service-card { min-width: 0; }
 .about-text > p { margin-bottom: 1rem; }
 .achievements-tabs { margin-top: 1.4rem; container-type: inline-size; }
@@ -173,6 +176,10 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   .contact-grid { gap: 1.3rem; }
   .contact-method { padding: 1rem; gap: .8rem; }
 }
+@media (min-width: 577px) and (max-width: 768px) {
+  .footer-content { gap: 1.25rem; }
+  .footer-content .footer-contact { min-width: max-content; }
+}
 @media (max-width: 768px) {
   section { scroll-margin-top: 128px; }
   .camp-teaser { flex-wrap: wrap; min-height: 64px; padding: .55rem .5rem; gap: .2rem .7rem; }
@@ -232,6 +239,7 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   blockquote { font-size: 1.25rem; }
 }
 @media (max-width: 416px) {
+  .enrol .section-title { font-size: 1.65rem; }
   .terms > span { padding-left: .38rem; margin-left: .38rem; }
   .terms { font-size: .74rem; }
   .terms strong { font-size: 1.18rem; }
@@ -242,6 +250,7 @@ cite { display: block; font-size: .95rem; font-style: normal; margin-top: .8rem;
   .hero-actions .learn { font-size: .81rem; }
 }
 @media (max-width: 374px) {
+  .enrol .section-title { font-size: 1.45rem; }
   .camp-teaser strong { font-size: .875rem; }
   .pitch h1 { font-size: 2.05rem; }
   .terms strong { flex-basis: 100%; }
